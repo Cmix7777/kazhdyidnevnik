@@ -28,15 +28,19 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.github.cmix7777.kazhdyidnevnik.R
 import io.github.cmix7777.kazhdyidnevnik.data.Person
@@ -44,6 +48,7 @@ import io.github.cmix7777.kazhdyidnevnik.ui.fx.EffectsSettings
 import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 import kotlin.math.PI
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 internal enum class Resident(val label: String, val art: Int) {
@@ -59,6 +64,8 @@ private fun wave(t: Float) = sin(t.coerceIn(0f, 1f) * PI).toFloat()
 
 private fun beat(t: Float, start: Float, end: Float) =
     if (t <= start || t >= end) 0f else wave((t - start) / (end - start))
+
+private const val MASCOT_GESTURE_MS = 1950
 
 internal enum class Visit { HOME, CHAT, NOTE, WEEK }
 
@@ -113,7 +120,7 @@ internal fun MascotVisit(
         if (!running) return@LaunchedEffect
         suspend fun play() {
             motion.snapTo(0f)
-            motion.animateTo(1f, tween(if (read) 3200 else 1950, easing = LinearEasing))
+            motion.animateTo(1f, tween(if (read) 3200 else MASCOT_GESTURE_MS, easing = LinearEasing))
         }
         if (pressed || changed || greeting) {
             gesture++
@@ -193,19 +200,34 @@ internal fun MascotVisit(
                     tilt = -11f * side * move, stretchX = 1f - .37f * wings)
             }
             Resident.GECKO -> {
+                val frames = ImageBitmap.imageResource(R.drawable.resident_gecko_climb_cycle)
                 val climb = beat(phase, .05f, .89f)
                 val step = sin(phase * PI * 6).toFloat() * climb
-                val hunting = gesture % 2 == 1
+                val hunting = gesture % 2 == 0
                 val grip = if (hunting || hiddenPose) 0f else minOf((phase - .12f) / .14f, (.92f - phase) / .13f).coerceIn(0f, 1f)
                 if (grip > 0f) {
+                    val climbSeconds = (phase - .12f) * MASCOT_GESTURE_MS / 1000f
+                    val frame = (climbSeconds * 24).toInt() % 24
                     Canvas(Modifier.matchParentSize()) {
-                        val x = size.width * .76f
+                        val wallX = size.width * .76f
                         drawLine(Color(0xffab8764).copy(alpha = .75f * grip),
-                            Offset(x, size.height * .07f), Offset(x, size.height), 1.1.dp.toPx())
+                            Offset(wallX, size.height * .07f), Offset(wallX, size.height), 1.1.dp.toPx())
+
+                        val scale = size.height * .73f / 224f
+                        // The toes move down 48 sprite pixels per second while planted on the wall.
+                        val bottom = size.height - climbSeconds * 48f * scale
+                        drawImage(
+                            image = frames,
+                            srcOffset = IntOffset(frame % 6 * 128, frame / 6 * 224),
+                            srcSize = IntSize(128, 224),
+                            dstOffset = IntOffset(
+                                (wallX - 102f * scale).roundToInt(),
+                                (bottom - 224f * scale).roundToInt(),
+                            ),
+                            dstSize = IntSize((128f * scale).roundToInt(), (224f * scale).roundToInt()),
+                            alpha = grip,
+                        )
                     }
-                    Sprite(R.drawable.resident_gecko_climb, width * .43f, height * .74f,
-                        Modifier.align(Alignment.BottomCenter).offset(x = width * .15f,
-                            y = -height * (.17f * climb + .022f * step)).graphicsLayer { alpha = grip })
                 }
                 if (grip < 1f) Sprite(resident.art, width * .78f, height * .76f,
                     Modifier.align(Alignment.BottomCenter).offset(x = width * .08f * side * climb,
