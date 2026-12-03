@@ -164,7 +164,6 @@ private fun weatherGlassLayer(glass: GlassWeather, clock: () -> Float): Modifier
                         else -> (1f - (age - WIPE_HOLD_MS).toFloat() / WIPE_FADE_MS).coerceAtLeast(0f)
                     }
                 }
-                shader.setFloatUniform("uSize", size.width, size.height)
                 shader.setFloatUniform("uDp", density)
                 shader.setFloatUniform("uTime", time)
                 shader.setFloatUniform("uMode", mode)

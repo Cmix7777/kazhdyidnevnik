@@ -176,10 +176,10 @@ class WeatherShotsTest {
         show(sky(hour = 8.5, clouds = 0.1), GlassWeather(GlassMode.FROST, 0.8f))
         compose.mainClock.advanceTimeBy(2_000)
         compose.onRoot().performTouchInput {
-            down(Offset(width * 0.08f, height * 0.12f))
-            moveTo(Offset(width * 0.3f, height * 0.16f))
-            moveTo(Offset(width * 0.55f, height * 0.13f))
-            moveTo(Offset(width * 0.85f, height * 0.17f))
+            down(Offset(width * 0.08f, height * 0.46f))
+            moveTo(Offset(width * 0.3f, height * 0.5f))
+            moveTo(Offset(width * 0.55f, height * 0.47f))
+            moveTo(Offset(width * 0.85f, height * 0.51f))
             up()
         }
         compose.mainClock.advanceTimeBy(300)
