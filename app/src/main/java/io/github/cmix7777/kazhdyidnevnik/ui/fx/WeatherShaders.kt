@@ -51,12 +51,11 @@ float fbm(float2 p) {
 
 /**
  * Погода на стекле (AGSL, Android 13+) поверх содержимого экрана «Сегодня» как RenderEffect:
- * дождь (капли преломляют то, что под ними, стекло чуть запотевает), снег, мороз по краям с оттаиванием
+ * дождь (капли преломляют то, что под ними, стекло чуть запотевает), снег, иней с оттаиванием
  * под пальцем. Цвета на входе и выходе с учётом прозрачности: между карточками фон экрана прозрачный.
  */
 internal const val WEATHER_GLASS_AGSL = SSTEP_AGSL + """
 uniform shader content;
-uniform float2 uSize;
 uniform float uDp;
 uniform float uTime;
 uniform float uMode;
@@ -64,17 +63,7 @@ uniform float uAmt;
 uniform float uStrength;
 uniform float3 uWipe[12];
 """ + NOISE + """
-// Лёгкое размытие: центр и четыре точки по диагоналям (для инея).
-float4 blur5(float2 p, float r, float4 center) {
-    float4 s = center;
-    s += float4(content.eval(p + float2(r, r)));
-    s += float4(content.eval(p + float2(-r, r)));
-    s += float4(content.eval(p + float2(r, -r)));
-    s += float4(content.eval(p + float2(-r, -r)));
-    return s * 0.2;
-}
-
-// Совсем лёгкое размытие для дымки в дождь: центр и две точки (3 выборки на пиксель).
+// Лёгкое размытие стекла: центр и две точки по диагонали.
 float4 blur3(float2 p, float r, float4 center) {
     float4 s = center * 2.0;
     s += float4(content.eval(p + float2(r, r)));
@@ -159,27 +148,23 @@ half4 main(float2 p) {
         float a = clamp(s, 0.0, 1.0) * 0.9 * uAmt;
         outc = float4(float3(0.93, 0.96, 1.0) * a, a) + haze * (1.0 - a);
     } else {
-        float2 wh = uSize / uDp;
-        float2 uv = q / wh;
-        float corner = sstep(0.33, 0.7, length((uv - 0.5) * float2(1.0, 0.75)));
-        float edge = sstep(0.08, 0.0, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
-        float zone = clamp(corner * 1.1 + edge * 0.6, 0.0, 1.0) * uAmt * uStrength;
-        // Середина экрана чистая: узоры и размытие считаются только у краёв.
-        if (zone > 0.001) {
+        float frost = uAmt * uStrength;
+        if (frost > 0.001) {
             float melt = 0.0;
             for (int i = 0; i < 12; i++) {
                 float3 w = uWipe[i];
-                melt += w.z * sstep(36.0, 14.0, length(q - w.xy));
+                if (w.z > 0.0) {
+                    melt += w.z * sstep(36.0, 14.0, length(q - w.xy));
+                }
             }
-            melt = clamp(melt, 0.0, 1.0);
-            float warp = fbm2(q * 0.025);
-            float fv = fbm(q * 0.06 + warp * 2.5);
-            float veins = sstep(0.82, 0.98, 1.0 - abs(fv * 2.0 - 1.0));
-            float amount = zone * (1.0 - melt);
-            amount *= sstep(0.25, 0.6, fbm2(q * 0.02 + 3.0) + amount * 0.4);
+            float amount = frost * (1.0 - clamp(melt, 0.0, 1.0));
             if (amount > 0.001) {
+                float texture = fbm2(q * 0.02 + 3.0);
+                amount *= mix(0.52, 0.96, sstep(0.18, 0.74, texture));
+                float fv = fbm(q * 0.06 + texture * 2.5);
+                float veins = sstep(0.82, 0.98, 1.0 - abs(fv * 2.0 - 1.0));
                 float a = amount * 0.7;
-                float4 frosted = blur5(p, 3.0 * uDp, float4(base)) * 0.75 + float4(0.11, 0.14, 0.19, 0.25);
+                float4 frosted = blur3(p, 2.4 * uDp, float4(base)) * 0.75 + float4(0.11, 0.14, 0.21, 0.25);
                 outc = mix(float4(base), frosted, a);
                 float va = clamp(veins * amount * 0.25, 0.0, 1.0);
                 outc = float4(float3(0.75, 0.86, 1.0) * va, va) + outc * (1.0 - va);

@@ -47,22 +47,27 @@ class GlassEffectsVisibleTest {
     private fun frame(): Bitmap = compose.onRoot().captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
 
     /** Доля точек, которые заметно отличаются. */
-    private fun changed(a: Bitmap, b: Bitmap): Double {
+    private fun changed(a: Bitmap, b: Bitmap, centerOnly: Boolean): Double {
+        val width = minOf(a.width, b.width)
+        val height = minOf(a.height, b.height)
+        val columns = if (centerOnly) (width * 0.35f).toInt() until (width * 0.65f).toInt() else 0 until width
+        val rows = if (centerOnly) (height * 0.35f).toInt() until (height * 0.65f).toInt() else 0 until height
+        val threshold = if (centerOnly) 25 else 40
         var count = 0
         var total = 0
-        for (y in 0 until minOf(a.height, b.height) step 2) {
-            for (x in 0 until minOf(a.width, b.width) step 2) {
+        for (y in rows step 2) {
+            for (x in columns step 2) {
                 val p = a.getPixel(x, y)
                 val q = b.getPixel(x, y)
                 val d = abs((p shr 16 and 255) - (q shr 16 and 255)) + abs((p shr 8 and 255) - (q shr 8 and 255)) + abs((p and 255) - (q and 255))
-                if (d > 40) count++
+                if (d > threshold) count++
                 total++
             }
         }
         return count.toDouble() / total
     }
 
-    private fun check(weather: GlassWeather, minShare: Double) {
+    private fun check(weather: GlassWeather, minShare: Double, centerOnly: Boolean = false) {
         compose.mainClock.autoAdvance = false
         glass = GlassWeather.NONE
         compose.setContent {
@@ -86,7 +91,7 @@ class GlassEffectsVisibleTest {
         compose.mainClock.advanceTimeBy(4_000)
         val after = frame()
         assertFalse("эффект на этом телефоне не собрался", SkyFx.glassBroken)
-        val share = changed(before, after)
+        val share = changed(before, after, centerOnly)
         assertTrue("${weather.mode} ${weather.strength}: изменилось только ${"%.2f".format(share * 100)}% экрана", share >= minShare)
     }
 
@@ -103,5 +108,5 @@ class GlassEffectsVisibleTest {
     fun drizzleIsVisible() = check(GlassWeather(GlassMode.RAIN, 0.35f), 0.002)
 
     @Test
-    fun frostIsVisible() = check(GlassWeather(GlassMode.FROST, 0.8f), 0.01)
+    fun frostIsVisibleInTheCenter() = check(GlassWeather(GlassMode.FROST, 0.8f), 0.4, centerOnly = true)
 }
