@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:13:18.271Z" hostname="runnervm5g69j" time="0.044">
+  <properties/>
+  <testcase name="scheduledMessagesWaitAndThenGoInOrder" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" time="0.005"/>
+  <testcase name="sharedListTravelsWithPlansAndOldCodeStillReads" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" time="0.025"/>
+  <testcase name="sharedListMergesBothPhonesByLatestChange" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" time="0.001"/>
+  <testcase name="ownRecentMessageCanBeEditedAndPartnerSeesTheNewText" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" time="0.002"/>
+  <testcase name="whatCannotBeEdited" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatToolsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

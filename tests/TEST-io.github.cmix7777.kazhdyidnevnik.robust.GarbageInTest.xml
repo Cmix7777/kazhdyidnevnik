@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:13:28.931Z" hostname="runnervm5g69j" time="0.436">
+  <properties/>
+  <testcase name="diaryAndBackupFilesNeverCrash" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.058"/>
+  <testcase name="moneyAndReleaseTextsNeverCrash" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.058"/>
+  <testcase name="chatStateFromDiskNeverCrashes" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.112"/>
+  <testcase name="weatherAnswersWithHolesStillParse" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.016"/>
+  <testcase name="schedulePagesNeverCrash" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.111"/>
+  <testcase name="sharedEventsAndPairCodesFromMessengerNeverCrash" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.066"/>
+  <testcase name="encryptedDataFromCloudNeverCrashes" classname="io.github.cmix7777.kazhdyidnevnik.robust.GarbageInTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

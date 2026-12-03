@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.cmix7777.kazhdyidnevnik.ui.fx.ShaderSourcesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:13:31.205Z" hostname="runnervm5g69j" time="0.074">
+  <properties/>
+  <testcase name="reversedEdgesWorkTheSameEverywhere" classname="io.github.cmix7777.kazhdyidnevnik.ui.fx.ShaderSourcesTest" time="0.003"/>
+  <testcase name="noEffectUsesBuiltInSmoothstep" classname="io.github.cmix7777.kazhdyidnevnik.ui.fx.ShaderSourcesTest" time="0.065"/>
+  <testcase name="everyEffectHasTheSafeHelper" classname="io.github.cmix7777.kazhdyidnevnik.ui.fx.ShaderSourcesTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

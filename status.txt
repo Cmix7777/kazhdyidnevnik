@@ -1,0 +1,77 @@
+run=53
+sha=ef58a1cfdec96ecf298e9c7569ebe1b97384cfe8
+build=success
+result=success
+time=2026-12-03T19:28:39Z
+--- errors ---
+BUILD SUCCESSFUL in 4m 24s
+--- what went wrong ---
+--- instrument ---
+
+io.github.cmix7777.kazhdyidnevnik.TogetherWeekShotsTest:.
+io.github.cmix7777.kazhdyidnevnik.SpecialDayShotsTest:....
+io.github.cmix7777.kazhdyidnevnik.WeatherShotsTest:............
+io.github.cmix7777.kazhdyidnevnik.LiveUiShotsTest:......
+io.github.cmix7777.kazhdyidnevnik.GreetingRealAppTest:..
+io.github.cmix7777.kazhdyidnevnik.ChatShotsTest:..............
+io.github.cmix7777.kazhdyidnevnik.ChatCloudLiveTest:.
+io.github.cmix7777.kazhdyidnevnik.CloudFlowTest:.........
+io.github.cmix7777.kazhdyidnevnik.LiveFlowsUiTest:......
+io.github.cmix7777.kazhdyidnevnik.ChatActivityFlowTest:.....
+io.github.cmix7777.kazhdyidnevnik.ScheduleSyncFlowTest:..
+io.github.cmix7777.kazhdyidnevnik.PairingFlowUiTest:.
+io.github.cmix7777.kazhdyidnevnik.GlassEffectsVisibleTest:.....
+io.github.cmix7777.kazhdyidnevnik.VoiceTextTest:..
+io.github.cmix7777.kazhdyidnevnik.ChatPinsSearchUiTest:....
+io.github.cmix7777.kazhdyidnevnik.WallpaperTest:...
+
+Time: 401.829
+
+OK (77 tests)
+
+
+--- screens ---
+
+io.github.cmix7777.kazhdyidnevnik.AppScreensTest:..............
+
+Time: 159.021
+
+OK (14 tests)
+
+
+--- retry ---
+--- release ---
+apk=7421381
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.cmix7777.kazhdyidnevnik/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.cmix7777.kazhdyidnevnik/.MainActivity
+TotalTime: 1954
+WaitTime: 1964
+Complete
+release OK
+--- publish ---
+выпущено: main=c44753a5d97ad4b7a620ef2693bc313d76d4abf2, сборка версии запущена
+--- live ---
+  <system-out><![CDATA[LIVE: timeo: 1704 мс, пар на неделе 0
+LIVE: timeo неделя +0: 7140 знаков, пар 0
+LIVE: timeo неделя +1: 7132 знаков, пар 0
+LIVE: страница колледжа: 926 мс, ссылка: /files/assets/014283-2%20смена%20ЮР,%20ПД,%20ТД.xls
+LIVE: файл https://f-mkpo.udsu.ru/files/assets/014283-2%20%D1%81%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%AE%D0%A0,%20%D0%9F%D0%94,%20%D0%A2%D0%94.xls: 74240 байт за 345 мс
+LIVE: таблица прочитана за 10 мс: строк 76, столбцов 11, объединений 255, самое большое на 13 клеток
+LIVE: разбор за 4 мс: на этой неделе пар 16, на следующей 16
+LIVE:   2026-11-30 13:40-15:10 Безопасность жизнедеятельности |  | Иванов А.А.
+LIVE:   2026-11-30 15:30-17:00 Безопасность жизнедеятельности |  | Иванов А.А.
+LIVE:   2026-12-01 12:00-13:30 Физическая культура | корпус 5, тренажерный зал | Скоробогатов А.В.
+LIVE:   2026-12-01 13:40-15:10 Автоматизация торгово-технологических процессов |  | Мальцева К.А.
+LIVE:   2026-12-01 15:30-17:00 Логистика |  | Мальцева К.А.
+LIVE:   2026-12-01 17:10-18:40 Логистика |  | Мальцева К.А.
+LIVE:   2026-12-02 15:30-17:00 Финансы, налоги и налогообложение |  | Ильина С.В.
+LIVE:   2026-12-02 17:10-18:40 Технология интернет-маркетинга |  | Горячева О.А.
+LIVE:   2026-12-02 18:50-20:20 Технология интернет-маркетинга |  | Горячева О.А.
+LIVE:   2026-12-03 13:40-15:10 Технология продаж потребительских товаров и координация работы с клиентами |  | Кузьмин Е.В.
+LIVE:   2026-12-03 15:30-17:00 Технология продаж потребительских товаров и координация работы с клиентами |  | Кузьмин Е.В.
+LIVE:   2026-12-03 17:10-18:40 Технология продаж потребительских товаров и координация работы с клиентами |  | Кузьмин Е.В.
+--- logcat ---

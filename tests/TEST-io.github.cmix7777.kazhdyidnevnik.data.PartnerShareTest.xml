@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:13:19.468Z" hostname="runnervm5g69j" time="0.011">
+  <properties/>
+  <testcase name="codeSurvivesBeingInsideAMessage" classname="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" time="0.002"/>
+  <testcase name="sharedEventsReplaceHardCodedShiftsOnTheOtherPhone" classname="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" time="0.0"/>
+  <testcase name="themeModeFallsBackToDark" classname="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" time="0.008"/>
+  <testcase name="onlyRelevantEventsWithoutPrivateFields" classname="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" time="0.0"/>
+  <testcase name="garbageGivesNothing" classname="io.github.cmix7777.kazhdyidnevnik.data.PartnerShareTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

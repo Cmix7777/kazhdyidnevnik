@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T19:13:17.634Z" hostname="runnervm5g69j" time="0.474">
+  <properties/>
+  <testcase name="bytesSealAndOpen" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.076"/>
+  <testcase name="headCannotBePassedOffAsTheOtherPerson" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.082"/>
+  <testcase name="photoRoundTripAndWipe" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.183"/>
+  <testcase name="otherCodeSeesNothingAndBrokenHeadIsReported" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.01"/>
+  <testcase name="messageTravelsEncryptedAndThePollIsTiny" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.02"/>
+  <testcase name="pushPreviewOpensOnlyForTheRightSender" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.008"/>
+  <testcase name="archivePagesAreWrittenTogetherWithTheHead" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.049"/>
+  <testcase name="readAndTypingMarksNeedTheHeadAndSurviveNewMessages" classname="io.github.cmix7777.kazhdyidnevnik.data.ChatCloudTest" time="0.026"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
